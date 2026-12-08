@@ -199,6 +199,12 @@ class FakeConfigProvider extends ChangeNotifier implements ConfigProvider {
 
   @override
   set screenOrientation(String value) {}
+
+  @override
+  String get playlistMode => 'smart';
+
+  @override
+  set playlistMode(String value) {}
 }
 
 class FakeStorageProvider implements StorageProvider {

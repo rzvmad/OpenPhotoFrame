@@ -216,6 +216,12 @@ class MockConfigProvider extends ChangeNotifier implements ConfigProvider {
   String get screenOrientation => 'auto';
   @override
   set screenOrientation(String value) {}
+
+  @override
+  String get playlistMode => 'smart';
+
+  @override
+  set playlistMode(String value) {}
 }
 
 class MockPlaylistStrategy implements PlaylistStrategy {

@@ -28,6 +28,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bild mit Unschärfe bis zum Bildschirmrand zeichnen';
 
   @override
+  String get photoOrder =>
+      'Bildreihenfolge';
+
+  @override
+  String get photoOrderSmart =>
+      'Intelligent mischen (neuere Fotos öfter)';
+
+  @override
+  String get photoOrderShuffleNoRepeat =>
+      'Zufällig, ohne Wiederholung';
+
+  @override
+  String get photoOrderSequential =>
+      'In Reihenfolge (älteste zuerst)';
+
+  @override
   String get unitMinutes => 'Min';
 
   @override

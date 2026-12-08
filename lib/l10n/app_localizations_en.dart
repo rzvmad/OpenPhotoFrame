@@ -27,6 +27,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blurBordersSubtitle => 'Extend image to screen size';
 
   @override
+  String get photoOrder =>
+      'Photo Order';
+
+  @override
+  String get photoOrderSmart =>
+      'Smart shuffle (newer photos more often)';
+
+  @override
+  String get photoOrderShuffleNoRepeat =>
+      'Shuffle, no repeats';
+
+  @override
+  String get photoOrderSequential =>
+      'In order (oldest first)';
+
+  @override
   String get unitMinutes => 'min';
 
   @override

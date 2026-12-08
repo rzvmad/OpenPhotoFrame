@@ -19,6 +19,11 @@ abstract class ConfigProvider extends ChangeNotifier {
 
   bool get blurBorders; // Blur borders outside image
   set blurBorders(bool value);
+
+  // Photo order: 'smart' (weighted random, default), 'shuffleNoRepeat'
+  // (random, every photo once per round) or 'sequential' (by file date)
+  String get playlistMode;
+  set playlistMode(String value);
   
   // Sync settings
   int get syncIntervalMinutes; // 0 = disabled, otherwise interval in minutes

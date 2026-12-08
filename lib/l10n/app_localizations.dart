@@ -134,6 +134,30 @@ abstract class AppLocalizations {
   /// **'Extend image to screen size'**
   String get blurBordersSubtitle;
 
+  /// No description provided for @photoOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo Order'**
+  String get photoOrder;
+
+  /// No description provided for @photoOrderSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart shuffle (newer photos more often)'**
+  String get photoOrderSmart;
+
+  /// No description provided for @photoOrderShuffleNoRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle, no repeats'**
+  String get photoOrderShuffleNoRepeat;
+
+  /// No description provided for @photoOrderSequential.
+  ///
+  /// In en, this message translates to:
+  /// **'In order (oldest first)'**
+  String get photoOrderSequential;
+
   /// No description provided for @unitMinutes.
   ///
   /// In en, this message translates to:

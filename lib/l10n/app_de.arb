@@ -8,6 +8,10 @@
   "transitionDuration": "Überblendzeit",
   "blurBorders": "Rand unscharf",
   "blurBordersSubtitle": "Bild mit Unschärfe bis zum Bildschirmrand zeichnen",
+  "photoOrder": "Bildreihenfolge",
+  "photoOrderSmart": "Intelligent mischen (neuere Fotos öfter)",
+  "photoOrderShuffleNoRepeat": "Zufällig, ohne Wiederholung",
+  "photoOrderSequential": "In Reihenfolge (älteste zuerst)",
   "unitMinutes": "Min",
   "unitSeconds": "Sek",
   

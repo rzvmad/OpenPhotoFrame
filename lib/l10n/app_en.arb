@@ -8,6 +8,10 @@
   "transitionDuration": "Transition Duration",
   "blurBorders": "Blur Borders",
   "blurBordersSubtitle": "Extend image to screen size",
+  "photoOrder": "Photo Order",
+  "photoOrderSmart": "Smart shuffle (newer photos more often)",
+  "photoOrderShuffleNoRepeat": "Shuffle, no repeats",
+  "photoOrderSequential": "In order (oldest first)",
   "unitMinutes": "min",
   "unitSeconds": "sec",
   

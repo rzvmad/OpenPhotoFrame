@@ -20,6 +20,7 @@ import '../../infrastructure/services/webdav_sync_service.dart';
 import '../../infrastructure/services/autostart_service.dart';
 import '../../infrastructure/services/native_screen_control_service.dart';
 import '../../infrastructure/services/keep_alive_service.dart';
+import '../../infrastructure/strategies/configured_playlist_strategy.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 const PermissionRequestOption _devicePhotoPermissionRequest =
@@ -46,6 +47,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   late int _slideDurationMinutes;
   late double _transitionDurationSeconds;
   late bool _blurBorders;
+  late String _playlistMode;
   late String _syncType;
   late TextEditingController _nextcloudUrlController;
   late WebDavAuthMode _webdavAuthMode;
@@ -129,6 +131,9 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     _slideDurationMinutes = (config.slideDurationSeconds / 60).round().clamp(1, 15);
     _transitionDurationSeconds = (config.transitionDurationMs / 1000.0).clamp(0.5, 5.0);
     _blurBorders = config.blurBorders;
+    _playlistMode = PlaylistMode.all.contains(config.playlistMode)
+        ? config.playlistMode
+        : PlaylistMode.smart;
     // Default sync type: app_folder on Android, local_folder on Desktop
     final defaultSyncType = Platform.isAndroid ? 'app_folder' : 'local_folder';
     _syncType = config.activeSourceType.isEmpty ? defaultSyncType : config.activeSourceType;
@@ -317,6 +322,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     config.slideDurationSeconds = _slideDurationMinutes * 60;
     config.transitionDurationMs = (_transitionDurationSeconds * 1000).round();
     config.blurBorders = _blurBorders;
+    config.playlistMode = _playlistMode;
     // app_folder and local_folder both use empty activeSourceType (no sync)
     final isLocalMode = _syncType == 'local_folder' || _syncType == 'app_folder';
     config.activeSourceType = isLocalMode ? '' : _syncType;
@@ -444,6 +450,11 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             },
           ),
           
+          const SizedBox(height: 16),
+
+          // Photo order (shuffle / shuffle without repeats / in order)
+          _buildPlaylistModeSelector(),
+
           const SizedBox(height: 16),
           
           // Screen Orientation
@@ -1906,6 +1917,41 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     );
   }
   
+  Widget _buildPlaylistModeSelector() {
+    final l10n = AppLocalizations.of(context)!;
+
+    String label(String mode) {
+      switch (mode) {
+        case PlaylistMode.shuffleNoRepeat:
+          return l10n.photoOrderShuffleNoRepeat;
+        case PlaylistMode.sequential:
+          return l10n.photoOrderSequential;
+        case PlaylistMode.smart:
+        default:
+          return l10n.photoOrderSmart;
+      }
+    }
+
+    return ListTile(
+      leading: const Icon(Icons.shuffle),
+      title: Text(l10n.photoOrder),
+      subtitle: Text(label(_playlistMode)),
+      trailing: DropdownButton<String>(
+        value: _playlistMode,
+        underline: const SizedBox(),
+        items: [
+          for (final mode in PlaylistMode.all)
+            DropdownMenuItem(value: mode, child: Text(label(mode))),
+        ],
+        onChanged: (value) {
+          if (value != null) {
+            setState(() => _playlistMode = value);
+          }
+        },
+      ),
+    );
+  }
+
   Widget _buildClockSizeSelector() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),

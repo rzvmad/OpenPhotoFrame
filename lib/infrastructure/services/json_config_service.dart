@@ -268,6 +268,14 @@ class JsonConfigService extends ConfigProvider {
     _config['blur_borders'] = value;
   }
 
+  @override
+  String get playlistMode => _config['playlist_mode'] ?? 'smart';
+
+  @override
+  set playlistMode(String value) {
+    _config['playlist_mode'] = value;
+  }
+
 
   // Sync settings
   @override
